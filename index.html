@@ -563,8 +563,9 @@
                         prompt: "The minister...",
                         answers: [
                             "The minister is thought to have resigned due to the scandal.",
-                            "The minister is thought to have resigned because of the scandal."
-                        ],
+                            "The minister is thought to have resigned because of the scandal.",
+                            "The minister is thought by journalists to have resigned due to the scandal.",
+                            "The minister is thought by journalists to have resigned because of the scandal."],
                         hint: "Verbo principal en presente ('think') y subordinado en pasado ('resigned') -> infinitivo perfecto ('to have + V3').",
                         explanation: "Al ser la dimisión anterior al pensamiento actual, se exige infinitivo perfecto: 'is thought to have resigned'."
                     },
@@ -1012,8 +1013,8 @@
                         original: "Journalists reported that the president had resigned.",
                         prompt: "The president...",
                         answers: [
-                            "The president was reported to have resigned."
-                        ],
+                            "The president was reported to have resigned.",
+                            "The president was reported by journalists to have resigned."],
                         hint: "Pasiva impersonal tipo 2. 'reported' (pasado) + 'had resigned' (anterior) -> 'was reported to have + participio'.",
                         explanation: "El verbo de opinión está en pasado: 'was reported'. La acción de dimitir es anterior, por eso 'to have resigned'."
                     },
@@ -1025,8 +1026,11 @@
                             "I will have my hair cut on Saturday.",
                             "I will get my hair cut on Saturday.",
                             "I am going to have my hair cut on Saturday.",
-                            "I am going to get my hair cut on Saturday."
-                        ],
+                            "I am going to get my hair cut on Saturday.",
+                            "I will have my hair cut by a hairdresser on Saturday.",
+                            "I will get my hair cut by a hairdresser on Saturday.",
+                            "I am going to have my hair cut by a hairdresser on Saturday.",
+                            "I am going to get my hair cut by a hairdresser on Saturday."],
                         hint: "Causativa: sujeto + have/get + objeto + participio.",
                         explanation: "Cuando otra persona hace un servicio por nosotros se usa 'have/get + objeto + participio': 'have my hair cut'."
                     },
@@ -1036,8 +1040,9 @@
                         prompt: "We...",
                         answers: [
                             "We are having our car checked at the moment.",
-                            "We are getting our car checked at the moment."
-                        ],
+                            "We are getting our car checked at the moment.",
+                            "We are having our car checked by the mechanic at the moment.",
+                            "We are getting our car checked by the mechanic at the moment."],
                         hint: "Causativa en presente continuo: 'are having + objeto + participio'.",
                         explanation: "El verbo 'have/get' se conjuga en el tiempo de la activa (presente continuo) y 'check' pasa a participio."
                     },
@@ -1114,8 +1119,12 @@
                         answers: [
                             "I am going to have my wisdom tooth taken out next week.",
                             "I am going to get my wisdom tooth taken out next week.",
-                            "I am going to have my wisdom tooth removed next week."
-                        ],
+                            "I am going to have my wisdom tooth removed next week.",
+                            "I am going to get my wisdom tooth removed next week.",
+                            "I am going to have my wisdom tooth taken out by the dentist next week.",
+                            "I am going to get my wisdom tooth taken out by the dentist next week.",
+                            "I am going to have my wisdom tooth removed by the dentist next week.",
+                            "I am going to get my wisdom tooth removed by the dentist next week."],
                         hint: "Causativa con 'be going to': am going to have + objeto + participio ('take out' -> 'taken out').",
                         explanation: "El phrasal verb 'take out' mantiene su partícula en el participio: 'taken out'."
                     },
@@ -30678,6 +30687,8 @@
                 s = s.replace(/[.!?]+$/g, '');
                 // Normalizar apóstrofos tipográficos
                 s = s.replace(/[’‘]/g, "'");
+                // Abreviaturas de tratamiento: "Mr. Brown" = "Mr Brown"
+                s = s.replace(/\b(mr|mrs|ms|dr)\./g, '$1');
 
                 // Equivalencias de contracciones y variantes gramaticales habituales en PAU
                 const equivalences = [
@@ -30774,6 +30785,9 @@
                         }
                     }
                 }
+                // Pasivas: el complemento agente "by + sujeto de la activa" es opcional y puede ir en distintas posiciones.
+                const ag = this.agentMatch(normUser, validAnswers, userHasQ, cleanPrompt);
+                if (ag >= 0) return { isCorrect: true, matchedIndex: ag };
                 // Criterio PAU (Use of English): un error = 0,25 de 0,5; dos o más = 0.
                 // Se cuenta como "un error" una sola palabra distinta, que falta o que sobra frente a la mejor respuesta válida.
                 const uTok = normUser.split(' ');
@@ -30787,6 +30801,47 @@
                 }
                 const wantsQ = validAnswers.some(a => /\?\s*$/.test(String(a).trim()));
                 return { isCorrect: false, matchedIndex: -1, partial: best === 1 && wantsQ === userHasQ, errors: best };
+            }
+
+            /* Los agentes válidos se deducen de las propias soluciones: un "by ..." que, al quitarlo de una
+               solución, deja exactamente otra solución. Si el alumno incluye ese agente (con o sin determinante)
+               en cualquier posición y el resto coincide con una solución sin agente, se da por correcta.
+               Un agente distinto del sujeto de la oración original no se admite. */
+            agentMatch(normUser, validAnswers, userHasQ, cleanPrompt) {
+                const idx = [], plain = [];
+                validAnswers.forEach((a, i) => {
+                    if ((/\?\s*$/.test(String(a).trim())) !== userHasQ) return;
+                    const n = this.normalizeText(a);
+                    idx.push(i); plain.push(n);
+                    if (cleanPrompt && n.startsWith(cleanPrompt + ' ')) { idx.push(i); plain.push(n.slice(cleanPrompt.length).trim()); }
+                });
+                const agents = new Map();
+                plain.forEach(k => {
+                    const K = k.split(' ');
+                    K.forEach((t, i) => {
+                        if (t !== 'by') return;
+                        for (let d = 2; d <= 6 && i + d <= K.length; d++) {
+                            const rest = K.slice(0, i).concat(K.slice(i + d)).join(' ');
+                            if (plain.includes(rest)) agents.set(K.slice(i + 1, i + d).join(' '), K.slice(i + 1, i + d));
+                        }
+                    });
+                });
+                if (!agents.size) return -1;
+                const DET = ['the', 'a', 'an', 'their', 'his', 'her', 'our', 'my', 'its'];
+                const U = normUser.split(' ');
+                for (const a of agents.values()) {
+                    const core = (DET.includes(a[0]) && a.length > 1) ? a.slice(1) : a;
+                    const variants = [core].concat(DET.map(d => [d].concat(core)));
+                    for (const v of variants) {
+                        for (let i = 0; i + 1 + v.length <= U.length; i++) {
+                            if (U[i] !== 'by' || !v.every((t, j) => U[i + 1 + j] === t)) continue;
+                            const rest = U.slice(0, i).concat(U.slice(i + 1 + v.length)).join(' ');
+                            const at = plain.indexOf(rest);
+                            if (at >= 0) return idx[at];
+                        }
+                    }
+                }
+                return -1;
             }
 
             tokenDistance(a, b) {
