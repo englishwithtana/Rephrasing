@@ -405,6 +405,17 @@ body:not(.auth-pending){background:#f1eef9!important;background-image:none!impor
   .pv-table{font-size:14px}
 }
 </style>
+
+<style id="rm-smart-practice">
+.daily-entry{border-color:#d8d0ee;background:linear-gradient(100deg,#f6f2ff,#fff)}
+.daily-panel{background:white;border:1px solid #e5def5;border-radius:20px;padding:20px;display:grid;gap:14px}
+.daily-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;color:#392d66}
+.daily-head>span{font-size:13px;font-weight:600;color:#6b6787}
+.daily-dots{display:flex;gap:7px;flex-wrap:wrap}.daily-dot{border:1px solid #e1d9f3;background:#f5f2fb;color:#51438d;border-radius:10px;font-weight:700;min-width:40px;height:40px}.daily-dot.is-current{outline:2px solid #7761b6;outline-offset:1px}.daily-dot.is-correct{background:#d1fae5;color:#166534;border-color:#a7f3d0}.daily-dot.is-reviewed{background:#fef3c7;color:#92400e;border-color:#fde68a}
+.daily-input{width:100%;border:1px solid #cbd5e1;border-radius:12px;padding:14px;color:#181533;min-height:48px;outline:none}.daily-input:focus{border-color:#6753ad;box-shadow:0 0 0 3px #eee6fb}
+.daily-actions,.daily-page-nav{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:12px}.daily-page-nav{justify-content:space-between;margin-top:0}.daily-actions button,.daily-page-nav button{min-height:44px}.daily-actions button:disabled,.daily-page-nav button:disabled,.daily-input:disabled{opacity:.55;cursor:not-allowed}.smart-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(230px,100%),1fr));gap:12px}.smart-topic{display:grid;gap:8px;padding:14px;border:1px solid #e5def5;border-radius:13px;color:#392d66}.smart-topic span,.smart-topic small{font-size:12px;color:#6b6787}.smart-topic strong{font-size:15px}.daily-page{max-width:1080px!important;margin-inline:auto!important}.daily-panel>.rm-primary{justify-self:start}
+@media(max-width:540px){.daily-panel{padding:14px;gap:10px}.daily-dot{min-width:36px;height:40px}.daily-actions button{flex:1}.daily-page-nav button{flex:1}}
+</style>
 </head>
 <body class="auth-pending min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
 
@@ -30305,6 +30316,7 @@ body:not(.auth-pending){background:#f1eef9!important;background-image:none!impor
                     globalFailed: {},
                     globalRevealed: {},
                     globalInputs: {},
+                    practiceStats: {}, dailyPractice: null,
                     uiState: {
                         currentView: 'dashboard',
                         activeSectionId: null,
@@ -30332,6 +30344,8 @@ body:not(.auth-pending){background:#f1eef9!important;background-image:none!impor
                     globalFailed: raw.globalFailed || {},
                     globalRevealed: raw.globalRevealed || {},
                     globalInputs: raw.globalInputs || {},
+                    practiceStats: raw.practiceStats && typeof raw.practiceStats==='object' && !Array.isArray(raw.practiceStats) ? raw.practiceStats : {},
+                    dailyPractice: raw.dailyPractice && typeof raw.dailyPractice==='object' ? raw.dailyPractice : null,
                     uiState: { ...def.uiState, ...(raw.uiState || {}) },
                     rw: rwNormalize(raw.rw),
                     lastSavedAt: raw.lastSavedAt || null
@@ -30523,6 +30537,17 @@ body:not(.auth-pending){background:#f1eef9!important;background-image:none!impor
                 });
                 out.uiState = Object.assign({}, def.uiState, newer.uiState || {});
                 out.rw = rwMerge(older.rw, newer.rw);
+                const left=older.practiceStats||{},right=newer.practiceStats||{};
+                out.practiceStats={...left};
+                Object.entries(right).forEach(([id,r])=>{if(!out.practiceStats[id]||String(r.at||'')>=String(out.practiceStats[id].at||''))out.practiceStats[id]=r;});
+                const aDay=older.dailyPractice, bDay=newer.dailyPractice;
+                out.dailyPractice=(!aDay||bDay&&(String(bDay.date)>String(aDay.date)||bDay.date===aDay.date))?bDay||null:aDay;
+                if(aDay&&bDay&&aDay.date===bDay.date&&Array.isArray(out.dailyPractice.items)){
+                    const selected=new Set(out.dailyPractice.items);
+                    const results={};
+                    for(const source of [aDay.results||{}, bDay.results||{}])for(const [id,v] of Object.entries(source))if(selected.has(id)&&(!results[id]||v==='correct'))results[id]=v;
+                    out.dailyPractice={...out.dailyPractice,results};
+                }
                 out.lastSavedAt = new Date().toISOString();
                 return out;
             }
@@ -31163,6 +31188,7 @@ body:not(.auth-pending){background:#f1eef9!important;background-image:none!impor
                 const alternativesHtml = this.renderAlternativesHtml(exercise.answers);
 
                 if (evaluation.isCorrect) {
+                    this.recordPractice(exId,'correct');
                     this.progress.completed[exId] = true;
                     delete this.progress.failed[exId];
                     delete this.progress.revealed[exId];
@@ -31181,6 +31207,18 @@ body:not(.auth-pending){background:#f1eef9!important;background-image:none!impor
                 } else {
                     this.progress.failed[exId] = true;
                     delete this.progress.completed[exId];
+                    const stage=this.recordPractice(exId,'wrong');
+                    const progressive=true;
+                    if(progressive&&stage<3){
+                        delete this.progress.revealed[exId];
+                        cardEl.className="bg-white rounded-2xl p-5 sm:p-6 shadow-xs border-2 border-amber-300 transition-all fade-in";
+                        feedbackEl.innerHTML=this.progressiveFeedback(exercise,section.title,stage,evaluation);
+                        this.persistNow();
+                        this.refreshSectionCounters(section);
+                        return;
+                    }
+                    this.progress.revealed[exId]=true;
+                    this.recordPractice(exId,'solution');
                     cardEl.className = "bg-white rounded-2xl p-5 sm:p-6 shadow-xs border-2 border-rose-300 transition-all fade-in";
                     feedbackEl.innerHTML = `
                         <div class="mt-4 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 fade-in">
@@ -31206,6 +31244,7 @@ body:not(.auth-pending){background:#f1eef9!important;background-image:none!impor
                 const cardEl = document.getElementById(`card-${exId}`);
 
                 this.progress.revealed[exId] = true;
+                this.recordPractice(exId,'solution');
                 if (!this.progress.completed[exId]) {
                     this.progress.failed[exId] = true;
                 }
@@ -31285,6 +31324,7 @@ body:not(.auth-pending){background:#f1eef9!important;background-image:none!impor
                 }
 
                 if (evaluation.isCorrect) {
+                    this.recordPractice(exId,'correct');
                     this.progress.globalCompleted[exId] = true;
                     delete this.progress.globalFailed[exId];
                     delete this.progress.globalRevealed[exId];
@@ -31306,6 +31346,18 @@ body:not(.auth-pending){background:#f1eef9!important;background-image:none!impor
                 } else {
                     this.progress.globalFailed[exId] = true;
                     delete this.progress.globalCompleted[exId];
+                    const stage=this.recordPractice(exId,'wrong');
+                    const progressive=(this.globalMode!=='exam'||this.currentView==='daily');
+                    if(progressive&&stage<3){
+                        delete this.progress.globalRevealed[exId];
+                        cardEl.className="bg-white rounded-2xl p-5 sm:p-6 shadow-xs border-2 border-amber-300 transition-all fade-in";
+                        feedbackEl.innerHTML=this.progressiveFeedback(exercise,exercise.category,stage,evaluation);
+                        this.persistNow();
+                        this.refreshGlobalPracticeCounters();
+                        return;
+                    }
+                    this.progress.globalRevealed[exId]=true;
+                    this.recordPractice(exId,'solution');
                     cardEl.className = "bg-white rounded-2xl p-5 sm:p-6 shadow-xs border-2 border-rose-300 transition-all fade-in";
                     feedbackEl.innerHTML = `
                         <div class="mt-4 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 fade-in">
@@ -31335,6 +31387,7 @@ body:not(.auth-pending){background:#f1eef9!important;background-image:none!impor
                 const badgeSlotEl = document.getElementById(`gp-cat-badge-${exId}`);
 
                 this.progress.globalRevealed[exId] = true;
+                this.recordPractice(exId,'solution');
                 if (!this.progress.globalCompleted[exId]) {
                     this.progress.globalFailed[exId] = true;
                 }
@@ -31598,7 +31651,9 @@ body:not(.auth-pending){background:#f1eef9!important;background-image:none!impor
                             delete this.progress.failed[ex.id];
                             delete this.progress.revealed[ex.id];
                             delete this.progress.userInputs[ex.id];
+                            delete this.progress.practiceStats[ex.id];
                         });
+                        this.progress.dailyPractice=null;
                         this.persistNow();
                         this.closeModal();
                         this.render();
@@ -31616,6 +31671,8 @@ body:not(.auth-pending){background:#f1eef9!important;background-image:none!impor
                         this.progress.globalFailed = {};
                         this.progress.globalRevealed = {};
                         this.progress.globalInputs = {};
+                        GLOBAL_PAU_MIXED.forEach(ex=>delete this.progress.practiceStats[ex.id]);
+                        this.progress.dailyPractice=null;
                         this.persistNow();
                         this.closeModal();
                         this.render();
@@ -32545,6 +32602,8 @@ body:not(.auth-pending){background:#f1eef9!important;background-image:none!impor
                 const container = document.getElementById('app-container');
                 if (this.currentView === 'dashboard') {
                     container.innerHTML = this.renderDashboard();
+                } else if (this.currentView === 'daily') {
+                    container.innerHTML=this.renderDaily();
                 } else if (['grammar','errors','progress'].includes(this.currentView)) {
                     container.innerHTML = this.renderStudyHub();
                 } else if (this.currentView === 'section') {
@@ -32565,8 +32624,8 @@ body:not(.auth-pending){background:#f1eef9!important;background-image:none!impor
             // DISEÑO DE 3 PANELES: navegación, panel derecho y panel de inicio
             // =====================================================================
             updateNav() {
-                const map = { dashboard: 'home', grammar: 'grammar', section: 'grammar', global_practice: 'global', exam: 'sim', rw_library: 'rw', rw_exam: 'rw', progress:'progress', errors:'grammar' };
-                const labels = {dashboard:'Inicio',grammar:'Por gramática',section:'Por gramática',global_practice:'Práctica mixta',exam:'Test rápido',rw_library:'Reading & Writing',rw_exam:'Reading & Writing',progress:'Mi progreso',errors:'Mis errores'};
+                const map = { dashboard: 'home', daily:'home', grammar: 'grammar', section: 'grammar', global_practice: 'global', exam: 'sim', rw_library: 'rw', rw_exam: 'rw', progress:'progress', errors:'grammar' };
+                const labels = {dashboard:'Inicio',daily:'Reto diario',grammar:'Por gramática',section:'Por gramática',global_practice:'Práctica mixta',exam:'Test rápido',rw_library:'Reading & Writing',rw_exam:'Reading & Writing',progress:'Mi progreso',errors:'Mis errores'};
                 document.getElementById('rm-view-title').textContent = labels[this.currentView] || 'Inicio';
                 const active = map[this.currentView] || 'home';
                 document.querySelectorAll('[data-nav]').forEach(b => {
@@ -32718,6 +32777,152 @@ body:not(.auth-pending){background:#f1eef9!important;background-image:none!impor
             }
 
 
+
+            practiceCatalogue() {
+                if(!this._practiceCatalogue) {
+                    const all=CURRICULUM_DATA.flatMap(sec=>sec.exercises.map(ex=>({id:ex.id,ex,section:sec.id,topic:sec.title,kind:'section'})));
+                    GLOBAL_PAU_MIXED.forEach(ex=>all.push({id:ex.id,ex,section:null,topic:ex.category==='Passive & Causative'?'Passive Voice & Causative':ex.category,kind:'global'}));
+                    this._practiceCatalogue=all;
+                    this._practiceMap=new Map(all.map(c=>[c.id,c]));
+                }
+                return this._practiceCatalogue;
+            }
+            practiceState(c) {
+                const p=this.progress,global=c.kind==='global';
+                return {failed:!!(global?p.globalFailed[c.id]:p.failed[c.id]),done:!!(global?p.globalCompleted[c.id]:p.completed[c.id]),stat:p.practiceStats[c.id]||null};
+            }
+            topicPerformance() {
+                const groups=CURRICULUM_DATA.map(sec=>({id:sec.id,title:sec.title,correct:0,wrong:0,failed:0,done:0}));
+                const by=new Map(groups.map(x=>[x.title,x]));
+                this.practiceCatalogue().forEach(c=>{
+                    const g=by.get(c.topic);if(!g)return;const st=this.practiceState(c);
+                    if(st.failed)g.failed++;if(st.done)g.done++;
+                    if(st.stat){g.correct+=Number(st.stat.correct)||0;g.wrong+=Number(st.stat.wrong)||0;}
+                });
+                return groups.map(g=>({...g,total:g.correct+g.wrong,accuracy:g.correct+g.wrong?Math.round(g.correct/(g.correct+g.wrong)*100):null}))
+                    .sort((a,b)=>(b.failed?1:0)-(a.failed?1:0)||((a.accuracy??101)-(b.accuracy??101))||b.failed-a.failed);
+            }
+            recordPractice(id,result) {
+                const prev=this.progress.practiceStats[id]||{};
+                const daily=this.currentView==='daily'?this.dailyState(false):null;
+                if(daily&&!daily.retries)daily.retries={};
+                const retry=result==='wrong'?(daily?(daily.retries[id]||0):(prev.retry||0))+1:0;
+                if(daily)daily.retries[id]=retry;
+                this.progress.practiceStats[id]={correct:(prev.correct||0)+(result==='correct'?1:0),wrong:(prev.wrong||0)+(result==='wrong'?1:0),retry,last:result,at:new Date().toISOString()};
+                if(result==='correct'||result==='solution')this.recordDailyResult(id,result);
+                return retry;
+            }
+            recordDailyResult(id,result) {
+                const d=this.progress.dailyPractice;
+                if(this.currentView==='daily'&&d&&d.date===this.practiceDay()&&d.items.includes(id)){
+                    if(!d.results[id])d.results[id]=result;
+                    this.refreshDailySummary();
+                }
+            }
+            progressiveFeedback(ex,topic,stage,evaluation) {
+                const tips={
+                    'Passive Voice & Causative':'Identifica quién recibe la acción. Mantén el tiempo del verbo original y comprueba la forma de be + participio; en causativas revisa have/get + objeto + participio.',
+                    'Passive & Causative':'Identifica quién recibe la acción y conserva el tiempo verbal. Usa be + participio o la estructura causativa que corresponda.',
+                    'Reported Speech':'Comprueba el cambio de tiempo verbal, los pronombres, las expresiones temporales y el orden de palabras.',
+                    'Conditionals & Wishes':'Distingue si la situación es real, hipotética presente o hipotética pasada. Revisa los tiempos en cada parte de la oración.',
+                    'Relative Clauses':'Identifica el antecedente: persona, cosa, lugar o posesión. Revisa el relativo y si hacen falta comas.',
+                    'Modal Verbs & Modal Perfects':'Identifica el significado del modal: deducción, obligación, posibilidad o consejo. Comprueba si se refiere al presente o al pasado.',
+                    'Connectors: Purpose, Contrast & Reason':'Identifica la relación lógica entre las dos ideas. Comprueba si el conector requiere un sustantivo, -ing, infinitivo o una oración completa.',
+                    'Verb Patterns, Comparatives & Idioms':'Comprueba qué forma exige la expresión: infinitivo, gerundio, comparación o estructura fija.',
+                    'Verb Tenses & Time Shifts':'Localiza las expresiones temporales. Decide el tiempo verbal y comprueba auxiliares, participios y concordancia.'
+                };
+                const head=stage===1?(evaluation?.partial?'¡Casi! Hay un cambio que revisar.':'Todavía no es correcta. Inténtalo otra vez.'):'Segundo paso: revisa la estructura';
+                const text=stage===1?'Compara el significado de las dos oraciones. Comprueba el inicio dado, el tiempo verbal y las palabras que has añadido o eliminado.':tips[topic]||'Identifica la estructura gramatical que exige el inicio dado y comprueba que se conserva el significado.';
+                return `<div class="mt-4 p-4 rounded-xl bg-amber-50 border border-amber-200 text-amber-900" role="status"><strong class="block mb-1">${head}</strong><p class="text-sm leading-relaxed">${text}</p><p class="text-xs mt-2">Puedes corregir tu respuesta y volver a comprobarla. La solución aparece en el tercer fallo, o antes si decides consultarla.</p></div>`;
+            }
+            priorFailedFeedback(ex,topic,kind,filter) {
+                if(kind==='global'&&this.globalMode==='exam')return '<div class="mt-4 p-3 rounded-xl bg-rose-50 border border-rose-200 text-rose-900 text-sm">Intento anterior incorrecto.</div>';
+                if(filter==='failed')return '<div class="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 text-sm">Inténtalo de nuevo sin mirar la solución. Puedes pedir una pista si la necesitas.</div>';
+                const st=this.progress.practiceStats[ex.id];
+                return this.progressiveFeedback(ex,topic,st&&st.retry>=2?2:1,null);
+            }
+            practiceDay() {
+                const d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-');
+            }
+            dailySelection() {
+                const all=this.practiceCatalogue(),day=this.practiceDay(),perf=this.topicPerformance();
+                const weak=perf.filter(g=>g.failed||g.wrong).slice(0,2).map(g=>g.title);
+                const hash=str=>{let h=2166136261;for(let i=0;i<str.length;i++)h=Math.imul(h^str.charCodeAt(i),16777619);return h>>>0;};
+                const seed=c=>hash(day+'|'+c.id);
+                const ordered=[...all].sort((a,b)=>{const sa=this.practiceState(a),sb=this.practiceState(b);return Number(sa.done)-Number(sb.done)||seed(a)-seed(b);});
+                const picked=[],ids=new Set(),take=(list,n)=>{let count=0;for(const c of list){if(ids.has(c.id))continue;ids.add(c.id);picked.push(c);if(++count>=n)break;}};
+                if(weak.length)take(ordered.filter(c=>weak.includes(c.topic)),4);
+                const failed=all.filter(c=>this.practiceState(c).failed).sort((a,b)=>(this.practiceState(b).stat?.wrong||0)-(this.practiceState(a).stat?.wrong||0)||seed(a)-seed(b));
+                take(failed,3);
+                const distinctTopics=new Set();
+                for(const c of ordered){if(picked.length>=10)break;if(ids.has(c.id)||distinctTopics.has(c.topic))continue;distinctTopics.add(c.topic);take([c],1);}
+                if(picked.length<10)take(ordered,10-picked.length);
+                return picked.slice(0,10).map(c=>c.id);
+            }
+            dailyState(create=false) {
+                const d=this.progress.dailyPractice,day=this.practiceDay();
+                this.practiceCatalogue();
+                if(d&&d.date===day&&Array.isArray(d.items)&&d.items.length===10&&new Set(d.items).size===10&&d.items.every(id=>this._practiceMap.has(id))){
+                    if(!d.results||typeof d.results!=='object')d.results={};if(!d.drafts||typeof d.drafts!=='object')d.drafts={};
+                    return d;
+                }
+                if(!create)return null;
+                const items=this.dailySelection();
+                return this.progress.dailyPractice={date:day,items,results:{},drafts:{},retries:{},page:0};
+            }
+            openDaily() {
+                const d=this.dailyState(true);this.currentView='daily';this.activeSectionId=null;
+                const first=d.items.findIndex(id=>!d.results[id]);d.page=first>=0?first:Math.min(Number(d.page)||0,9);
+                this.persistNow();this.render();window.scrollTo({top:0});
+            }
+            dailyPage(n) {
+                const d=this.dailyState(true);d.page=Math.max(0,Math.min(d.items.length-1,Number(n)||0));this.persistNow();this.render();window.scrollTo({top:0});
+            }
+            dailyDraft(id,value) {const d=this.dailyState(true);if(d.items.includes(id)){d.drafts[id]=value;this.persistNow();}}
+            dailyRetry(id) {const d=this.dailyState(true);delete d.results[id];delete d.drafts[id];if(d.retries)delete d.retries[id];const st=this.progress.practiceStats[id];if(st)st.retry=0;this.persistNow();this.render();}
+            dailyCheck(id) {
+                const d=this.dailyState(true),c=this._practiceMap.get(id);if(!c||!d.items.includes(id)){this.render();return;}if(d.results[id])return;
+                const input=document.getElementById(c.kind==='section'?'input-'+id:'gp-input-'+id);
+                if(!input||!input.value.trim()){input?.focus();return;}
+                d.drafts[id]=input.value;
+                if(c.kind==='section')this.checkExercise(c.section,id);else this.checkGlobalExercise(id);
+                if(d.results[id])this.render();
+            }
+            dailyReveal(id) {
+                const d=this.dailyState(true),c=this._practiceMap.get(id);if(!c||!d.items.includes(id)){this.render();return;}if(d.results[id])return;
+                if(c.kind==='section')this.revealSectionSolution(c.section,id);else this.revealGlobalSolution(id);
+                this.render();
+            }
+            dailySummary(d) {
+                const done=d?d.items.filter(id=>d.results[id]).length:0,correct=d?d.items.filter(id=>d.results[id]==='correct').length:0;
+                return {done,correct};
+            }
+            refreshDailySummary() {
+                const d=this.dailyState(false);if(!d)return;const {done,correct}=this.dailySummary(d);
+                const label=document.getElementById('daily-summary');if(label)label.textContent=`${done}/10 revisadas · ${correct} correctas`;
+                const bar=document.getElementById('daily-bar');if(bar)bar.style.width=(done*10)+'%';
+                const status=document.getElementById('daily-complete');if(status)status.textContent=done===10?'¡Reto completado! Puedes volver a practicar las que necesites.':'';
+                const nav=document.getElementById('daily-dots');if(nav)nav.innerHTML=this.dailyDots(d);
+            }
+            dailyDots(d) {
+                return d.items.map((id,i)=>`<button type="button" class="daily-dot ${i===d.page?'is-current':''} ${d.results[id]==='correct'?'is-correct':d.results[id]?'is-reviewed':''}" onclick="app.dailyPage(${i})" aria-label="Oración ${i+1}${d.results[id]?' revisada':''}" ${i===d.page?'aria-current="step"':''}>${i+1}</button>`).join('');
+            }
+            renderDaily() {
+                const d=this.dailyState(true),{done,correct}=this.dailySummary(d);d.page=Math.max(0,Math.min(9,Number(d.page)||0));
+                const c=this._practiceMap.get(d.items[d.page]),ex=c.ex,k=c.id,pre=c.kind==='section'?'':'gp-',result=d.results[k];
+                const esc=v=>String(v||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+                const solution=result?`<div class="mt-4 p-4 rounded-xl ${result==='correct'?'bg-emerald-50 text-emerald-900':'bg-amber-50 text-amber-900'}"><strong>${result==='correct'?'¡Correcto!':'Solución consultada'}</strong><p class="text-sm mt-2">${ex.answers[0]}</p><p class="text-sm mt-2">${ex.explanation}</p>${this.renderAlternativesHtml(ex.answers)}<button class="rm-secondary mt-3" onclick="app.dailyRetry('${k}')">Volver a intentar</button></div>`:'';
+                return `<div class="rm-page fade-in daily-page"><button class="rm-back" onclick="app.goHome()">← Inicio</button><div class="rm-intro"><h2>Reto diario</h2><p>Diez oraciones adaptadas a tus resultados. Practica a tu ritmo.</p></div><div class="daily-panel"><div class="daily-head"><strong id="daily-summary">${done}/10 revisadas · ${correct} correctas</strong><span>Oración ${d.page+1} de 10</span></div><div class="rm-bar"><i id="daily-bar" style="width:${done*10}%"></i></div><div id="daily-dots" class="daily-dots">${this.dailyDots(d)}</div><p id="daily-complete" class="text-sm font-bold text-emerald-700" role="status">${done===10?'¡Reto completado! Puedes volver a practicar las que necesites.':''}</p></div><div id="${pre}card-${k}" class="bg-white rounded-2xl p-5 sm:p-6 border-2 border-slate-200"><div class="daily-head"><strong class="text-xs text-indigo-700">REWRITE THE SENTENCE</strong><button class="rm-secondary" onclick="document.getElementById('daily-hint').classList.toggle('hidden')">Ver pista</button></div><p class="text-lg font-semibold mt-3 mb-3">${ex.original}</p><p class="font-bold text-indigo-700 mb-3">${ex.prompt}</p><div id="${pre}cat-badge-${k}"></div><div id="daily-hint" class="hidden p-3 rounded-xl bg-amber-50 text-amber-900 mb-3">${ex.hint}</div><input id="${pre}input-${k}" class="daily-input" ${result?'disabled':''} value="${esc(d.drafts[k]||'')}" autocomplete="off" spellcheck="false" placeholder="Escribe tu transformación..." oninput="app.dailyDraft('${k}',this.value)" onkeydown="if(event.key==='Enter')app.dailyCheck('${k}')"><div class="daily-actions"><button class="rm-primary" ${result?'disabled':''} onclick="app.dailyCheck('${k}')">Comprobar respuesta</button><button class="rm-secondary" ${result?'disabled':''} onclick="app.dailyReveal('${k}')">Ver solución</button></div><div aria-live="polite" id="${pre}feedback-${k}">${solution}</div></div><div class="daily-page-nav"><button class="rm-secondary" ${d.page===0?'disabled':''} onclick="app.dailyPage(${d.page-1})">← Anterior</button><button class="rm-primary" ${d.page===9?'disabled':''} onclick="app.dailyPage(${d.page+1})">Siguiente →</button></div></div>`;
+            }
+            renderSmartReview() {
+                const rows=this.topicPerformance();
+                const measured=rows.filter(g=>g.total||g.failed||g.done);
+                if(!measured.length)return '<section class="daily-panel"><strong>Repaso inteligente</strong><p class="text-sm text-slate-600 mt-1">Cuando practiques, aparecerán aquí los temas que más necesitas reforzar.</p></section>';
+                const chosen=rows.filter(g=>g.failed||g.wrong).slice(0,3);
+                if(!chosen.length)return '<section class="daily-panel"><strong>Repaso inteligente</strong><p class="text-sm text-slate-600 mt-1">No hay errores registrados. ¡Sigue practicando!</p></section>';
+                return `<section class="daily-panel"><div class="daily-head"><strong>Temas que conviene reforzar</strong><span>Según tus resultados</span></div><div class="smart-grid">${chosen.map(g=>`<div class="smart-topic"><strong>${g.title}</strong><span>${g.accuracy===null?'Aún sin historial de intentos':g.accuracy+'% de aciertos · '+g.total+' intentos registrados'}</span><div class="rm-bar"><i style="width:${g.accuracy??0}%"></i></div><small>${g.failed} oraciones pendientes de repasar (bloques y mixta)</small><button class="rm-secondary" onclick="app.openSection('${g.id}','practice');if(app.getSectionStats(CURRICULUM_DATA.find(s=>s.id==='${g.id}')).failedCount)app.setFilter('failed')">Practicar bloque →</button></div>`).join('')}</div><button class="rm-primary" onclick="app.openDaily()">Practicar con el reto de hoy →</button></section>`;
+            }
+
             openStudyHub(view) {
                 this.currentView = view;
                 this.persistNow();
@@ -32766,6 +32971,7 @@ body:not(.auth-pending){background:#f1eef9!important;background-image:none!impor
                 const errors=blocks.reduce((a,b)=>a+b.st.failedCount,0)+m.failedCount;
                 return `<div class="rm-page fade-in">
                   <section class="rm-hero"><div><p class="rm-kicker">TU PREPARACIÓN PAU</p><h2>¿Qué practicamos hoy?</h2><p>Elige una actividad o continúa con tus ejercicios.</p><button class="rm-cta" onclick="app.resumePractice()">${g.completed||this.lastPractice?'Continuar practicando':'Empezar a practicar'} <span>→</span></button></div><div class="rm-hero-progress"><span>Tu progreso en rephrasing</span><strong>${g.completed}<small> / ${g.total}</small></strong><div class="rm-bar"><i style="width:${g.percentage}%"></i></div><span>${g.percentage}% dominado</span></div></section>
+                  <button class="rm-wide-action daily-entry" onclick="app.openDaily()"><span class="rm-tile-icon">${this.rmIcon('sim')}</span><div><strong>Reto diario</strong><p>10 oraciones adaptadas a tus resultados · ${this.dailySummary(this.dailyState(false)).done}/10 revisadas</p></div><span>→</span></button>
                   <h2 class="rm-heading">Rephrasing</h2>
                   <div class="rm-action-grid">
                   ${this.rmCard('grammar','Por gramática','Aprende la estructura y practica por temas.',CURRICULUM_DATA.length+' temas · teoría y ejercicios',"app.openStudyHub('grammar')",'#4f4398')}
@@ -32784,6 +32990,7 @@ body:not(.auth-pending){background:#f1eef9!important;background-image:none!impor
                 const rows=d.blocks.map(b=>`<article class="rm-topic"><div class="rm-topic-head"><span class="rm-tile-icon" style="color:${b.meta.color};background:${b.meta.bg}">${b.meta.icon}</span><div><h3>${b.sec.title}</h3><p>${b.sec.subtitle}</p></div></div><div class="rm-topic-status"><span>${errors?b.st.failedCount+' por repasar':b.st.completedCount+' / '+b.st.total+' dominadas'}</span><strong>${b.st.percentage}%</strong></div>${bar(b.st.percentage)}<div class="rm-topic-actions">${errors?`<button class="rm-primary" ${b.st.failedCount?'':'disabled'} onclick="app.openFailedSection('${b.sec.id}')">Repasar errores</button>`:`<button class="rm-secondary" onclick="app.openSection('${b.sec.id}','theory')">Ver teoría</button><button class="rm-primary" onclick="app.openSection('${b.sec.id}','practice')">Practicar →</button>`}</div></article>`).join('');
                 return `<div class="rm-page fade-in"><button class="rm-back" onclick="app.goHome()">← Inicio</button><div class="rm-intro"><h2>${errors?'Repasa tus errores':progress?'Tu evolución':'Elige un tema'}</h2><p>${errors?'Selecciona un bloque o repasa las frases mixtas falladas.':progress?'Consulta tus resultados por destreza y bloque.':'Puedes consultar la teoría o empezar directamente con los ejercicios.'}</p></div>
                 ${progress?`<div class="rm-stat-grid"><div><span>Rephrasing dominado</span><strong>${g.completed}/${g.total}</strong>${bar(g.percentage)}</div><div><span>Reading aprobado</span><strong>${d.rw.reading.aprobado}/${d.rw.reading.total}</strong><small>Media: ${d.rw.reading.mean===null?'—':d.rw.reading.mean+'/10'}</small></div><div><span>Writing valorado</span><strong>${d.rw.writing.valorado}/${d.rw.writing.total}</strong></div></div><h2 class="rm-heading">Progreso por tema</h2>`:''}
+                ${errors?this.renderSmartReview():''}
                 ${errors||progress?`<button class="rm-wide-action" onclick="app.openMixed('${errors?'failed':'all'}')"><span class="rm-tile-icon">${this.rmIcon('global')}</span><div><strong>${errors?'Errores de práctica mixta':'Práctica mixta'}</strong><p>${errors?m.failedCount+' por repasar':m.completedCount+' / '+m.total+' dominadas'}</p></div><span>→</span></button>`:''}
                 <div class="rm-topic-grid">${rows}</div>${progress?`<button class="rm-secondary" onclick="app.openBackupModal()">Gestionar copia de seguridad</button>`:''}</div>`;
             }
@@ -32927,7 +33134,7 @@ body:not(.auth-pending){background:#f1eef9!important;background-image:none!impor
                             const originalIndex = sec.exercises.findIndex(item => item.id === ex.id) + 1;
                             const isDone = !!this.progress.completed[ex.id];
                             const isFailed = !!this.progress.failed[ex.id];
-                            const isRevealed = !!this.progress.revealed[ex.id];
+                            const isRevealed = !!this.progress.revealed[ex.id] && this.filterMode!=='failed';
                             const savedVal = this.progress.userInputs[ex.id] || '';
                             const alternativesHtml = this.renderAlternativesHtml(ex.answers);
 
@@ -33002,17 +33209,7 @@ body:not(.auth-pending){background:#f1eef9!important;background-image:none!impor
                                                 <p class="text-xs text-emerald-800 mt-1.5 leading-relaxed"><strong>Explicación:</strong> ${ex.explanation}</p>
                                                 ${alternativesHtml}
                                             </div>
-                                        ` : (isFailed && !isRevealed) ? `
-                                            <div class="mt-4 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900">
-                                                <div class="flex items-center gap-2 font-bold text-sm text-rose-800 mb-1">
-                                                    <svg class="w-5 h-5 text-rose-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
-                                                    <span>Intento anterior incorrecto:</span>
-                                                </div>
-                                                <p class="text-xs sm:text-sm text-rose-950 mt-1"><strong>Respuesta estándar:</strong> <span class="font-bold underline decoration-rose-300">${ex.answers[0]}</span></p>
-                                                <p class="text-xs text-rose-800 mt-1.5 leading-relaxed"><strong>Explicación:</strong> ${ex.explanation}</p>
-                                                ${alternativesHtml}
-                                            </div>
-                                        ` : isRevealed ? `
+                                        ` : (isFailed && !isRevealed) ? this.priorFailedFeedback(ex,sec.title,'section',this.filterMode) : isRevealed ? `
                                             <div class="mt-4 p-4 rounded-xl bg-indigo-50/80 border border-indigo-200 text-slate-900">
                                                 <span class="block font-bold text-xs sm:text-sm text-indigo-900 mb-1">Solución revelada</span>
                                                 <p class="text-xs sm:text-sm text-slate-900 mt-1"><strong>Respuesta estándar:</strong> <span class="font-bold text-indigo-950">${ex.answers[0]}</span></p>
@@ -33171,7 +33368,7 @@ body:not(.auth-pending){background:#f1eef9!important;background-image:none!impor
                             ` : pageExercises.map((ex, displayIdx) => {
                                 const isDone = !!this.progress.globalCompleted[ex.id];
                                 const isFailed = !!this.progress.globalFailed[ex.id];
-                                const isRevealed = !!this.progress.globalRevealed[ex.id];
+                                const isRevealed = !!this.progress.globalRevealed[ex.id] && this.globalFilter!=='failed';
                                 const showCategory = isDone || isFailed || isRevealed;
                                 const savedVal = this.progress.globalInputs[ex.id] || '';
                                 const alternativesHtml = this.renderAlternativesHtml(ex.answers);
@@ -33261,20 +33458,7 @@ body:not(.auth-pending){background:#f1eef9!important;background-image:none!impor
                                                     <p class="text-xs text-emerald-800 mt-1.5 leading-relaxed"><strong>Explicación del proceso:</strong> ${ex.explanation}</p>
                                                     ${alternativesHtml}
                                                 </div>
-                                            ` : (isFailed && !isRevealed) ? `
-                                                <div class="mt-4 p-4 rounded-xl bg-rose-50 border border-rose-200 text-rose-900">
-                                                    <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
-                                                        <div class="flex items-center gap-2 font-bold text-sm text-rose-800">
-                                                            <svg class="w-5 h-5 text-rose-600 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"></path></svg>
-                                                            <span>Intento anterior incorrecto:</span>
-                                                        </div>
-                                                        <span class="text-[11px] font-bold px-2 py-0.5 rounded-md bg-rose-100 text-rose-800 border border-rose-300">Tema: ${ex.category}</span>
-                                                    </div>
-                                                    <p class="text-xs sm:text-sm text-rose-950 mt-1"><strong>Respuesta estándar:</strong> <span class="font-bold underline decoration-rose-300">${ex.answers[0]}</span></p>
-                                                    <p class="text-xs text-rose-800 mt-1.5 leading-relaxed"><strong>Explicación del proceso:</strong> ${ex.explanation}</p>
-                                                    ${alternativesHtml}
-                                                </div>
-                                            ` : isRevealed ? `
+                                            ` : (isFailed && !isRevealed) ? this.priorFailedFeedback(ex,ex.category,'global',this.globalFilter) : isRevealed ? `
                                                 <div class="mt-4 p-4 rounded-xl bg-indigo-50/80 border border-indigo-200 text-slate-900">
                                                     <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
                                                         <span class="font-bold text-xs sm:text-sm text-indigo-900">Solución revelada</span>
@@ -34154,7 +34338,7 @@ body:not(.auth-pending){background:#f1eef9!important;background-image:none!impor
 
             locText(loc) {
                 if (!loc) return 'Sin datos todavía';
-                const v = { dashboard: 'Inicio', rw: 'Reading & Writing', rw_library: 'Biblioteca Reading & Writing', rw_exam: 'Reading & Writing', global: 'Práctica Global PAU', global_practice: 'Práctica Global PAU', grammar: 'Por gramática', progress: 'Mi progreso', errors: 'Mis errores', section: 'Bloque de ejercicios', exam: 'Simulacro', backup: 'Copia de seguridad' }[loc.view] || loc.view || '—';
+                const v = { dashboard: 'Inicio', rw: 'Reading & Writing', rw_library: 'Biblioteca Reading & Writing', rw_exam: 'Reading & Writing', global: 'Práctica Global PAU', global_practice: 'Práctica Global PAU', grammar: 'Por gramática', progress: 'Mi progreso', errors: 'Mis errores', daily:'Reto diario', section: 'Bloque de ejercicios', exam: 'Simulacro', backup: 'Copia de seguridad' }[loc.view] || loc.view || '—';
                 let t = v;
                 if (loc.exam) t += ' · ' + this.examTitle(loc.exam) + (loc.tab ? ` (${loc.tab === 'writing' ? 'Writing' : 'Reading'})` : '');
                 else if (loc.section) t += ' · ' + loc.section;
