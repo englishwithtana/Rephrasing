@@ -367,6 +367,19 @@ body:not(.auth-pending){background:#f1eef9!important;background-image:none!impor
 @media(pointer:coarse){.shell-main button,.pv-btn,.rm-demo-toggle{min-height:44px}.pv-userchip-btn{min-height:44px}}
 @media(prefers-reduced-motion:reduce){.fade-in{animation:none}.rm-action,.rail-btn{transition:none}}
 </style>
+<style id="rm-top-mobile-nav">
+/* Keep navigation in the first visible area on phones and portrait tablets. */
+@media(max-width:900px){
+  :root{--rm-mobile-nav-height:68px}
+  .app-shell{padding-top:calc(var(--rm-mobile-nav-height) + env(safe-area-inset-top,0px));min-height:100vh;min-height:100dvh}
+  .left-rail-wrap{top:0;bottom:auto;left:0;right:0;padding-top:env(safe-area-inset-top,0px);padding-bottom:0;box-shadow:0 4px 18px #30245630}
+  .left-rail{min-height:var(--rm-mobile-nav-height);padding-top:7px;padding-bottom:7px;box-sizing:border-box}
+  .shell-main{padding-top:15px!important}
+  html,body{scroll-padding-top:calc(var(--rm-mobile-nav-height) + env(safe-area-inset-top,0px) + 10px);scroll-padding-bottom:16px}
+  .rm-session{scroll-margin-top:12px}
+  body:not(.auth-pending)>footer{padding-bottom:max(24px,env(safe-area-inset-bottom,0px))!important}
+}
+</style>
 </head>
 <body class="auth-pending min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
 
