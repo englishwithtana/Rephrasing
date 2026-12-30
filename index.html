@@ -380,6 +380,31 @@ body:not(.auth-pending){background:#f1eef9!important;background-image:none!impor
   body:not(.auth-pending)>footer{padding-bottom:max(24px,env(safe-area-inset-bottom,0px))!important}
 }
 </style>
+<style id="rm-desktop-fluid">
+/* Full-width desktop workspace; phones and tablets retain the approved layout. */
+@media(min-width:1280px){
+  .app-shell{width:100%;max-width:none;margin:0;grid-template-columns:clamp(235px,12.5vw,290px) minmax(0,1fr)}
+  .shell-main{width:100%;max-width:none;margin:0;min-width:0;padding:32px clamp(36px,2.4vw,60px)!important}
+  .rm-page{max-width:none;width:100%;margin:0}
+  #app-container>.max-w-4xl{max-width:none;width:100%;margin-inline:0}
+  #app-container [id^="card-"],#app-container [id^="gp-card-"]{max-width:none;width:100%;margin-inline:0}
+  #pv-teacher .pv-t-wrap{width:100%;max-width:none;padding:28px clamp(28px,3vw,64px) 60px}
+  .pv-modal .pv-sheet{max-width:min(1600px,calc(100vw - 64px))}
+  body:not(.auth-pending)>footer>.max-w-6xl{max-width:none;width:100%}
+}
+@media(min-width:1600px){
+  .rm-action-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+  .rm-topic-grid{grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+  .rm-action,.rm-topic{padding:24px}
+  .rm-action strong{font-size:20px}
+  .rm-action-desc,.rm-topic p{font-size:14px}
+  .rm-hero{padding:32px 38px}
+  .rm-hero-progress{max-width:560px;justify-self:end;width:100%}
+  .left-rail{padding-inline:19px}
+  .rail-btn{font-size:15px;min-height:50px}
+  .pv-table{font-size:14px}
+}
+</style>
 </head>
 <body class="auth-pending min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
 
