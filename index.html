@@ -296,6 +296,77 @@
         .pv-search { max-width: none; }
       }
     </style>
+
+<style id="rm-redesign">
+:root{--rm-purple:#4f4398;--rm-ink:#211b46;--rm-line:#e4dff2;--rm-muted:#716986}
+body:not(.auth-pending){background:#f1eef9!important;background-image:none!important;padding:0!important}
+.app-shell{max-width:1440px;margin:0 auto;border-radius:0;box-shadow:none;background:#f7f5fc;grid-template-columns:235px minmax(0,1fr);overflow:visible;min-height:100vh;zoom:1!important}
+.shell-wave-bg,.right-panel{display:none!important}
+.left-rail-wrap{padding:0;display:block;background:linear-gradient(180deg,#5748a6,#463786);position:relative;align-self:stretch}
+.left-rail{position:sticky;top:0;min-height:100vh;width:100%;border-radius:0;padding:24px 15px;align-items:stretch;justify-content:flex-start;gap:7px;box-shadow:none;background:none;display:flex;flex-direction:column}
+.rm-brand{display:flex;gap:10px;align-items:center;color:#fff;padding:6px 6px 31px}.rm-brand strong{display:block;font-size:14px;line-height:1.2}.rm-brand small{color:#d8d0f4;font-size:12px}.rm-mark{width:37px;height:37px;border:1px solid #ffffff50;background:#ffffff25;display:grid;place-items:center;border-radius:11px;font-size:15px;font-weight:800;flex:none}
+.rail-btn{width:100%;height:auto;min-height:47px;justify-content:flex-start;gap:12px;padding:12px;border-radius:12px;color:#e5e0f7;font-size:13px;font-weight:650;text-align:left}.rail-btn svg{width:21px;height:21px;flex:none}.rm-nav-short{display:none}.rm-sidebar-bottom{margin-top:auto;padding-top:30px;color:#ded7f5;font-size:12px}.rm-sidebar-bottom button{padding:12px;text-align:left;width:100%;border-radius:10px;background:#ffffff13}
+.shell-main{padding:28px 36px!important;gap:24px!important;max-width:1205px;width:100%;margin:auto;align-self:start}.shell-main>header{border-bottom:1px solid var(--rm-line);padding:0 0 20px}.shell-main>header h1{font-size:24px;line-height:1.3}
+.rm-page{display:flex;flex-direction:column;gap:18px;max-width:1050px;margin:0 auto}.rm-hero{display:grid;grid-template-columns:1.45fr 1fr;align-items:center;gap:28px;background:linear-gradient(125deg,#4f4398,#6654b7 65%,#8270ca);color:white;padding:28px 32px;border-radius:23px;box-shadow:0 12px 28px #4f439820}.rm-kicker{font-size:11px;letter-spacing:1.2px;font-weight:750;color:#e2d9ff;margin-bottom:8px}.rm-hero h2,.rm-intro h2{font-size:clamp(23px,3vw,34px);line-height:1.18;font-weight:800;letter-spacing:-.7px}.rm-hero p:not(.rm-kicker){font-size:14px;color:#eae5fc;margin:8px 0 16px}.rm-cta{padding:11px 15px;background:#fff;color:#4f4398;font-size:14px;font-weight:750;border-radius:12px;display:inline-flex;gap:20px;align-items:center}.rm-hero-progress{background:#ffffff19;border:1px solid #ffffff35;padding:20px;border-radius:17px;display:grid;gap:9px}.rm-hero-progress span{font-size:13px;color:#efeaff}.rm-hero-progress strong{font-size:31px;line-height:1.2}.rm-hero-progress small{font-size:15px;font-weight:600;color:#ddd5f7}.rm-bar,.rm-session-bar{background:#e8e2f5;border-radius:30px;height:7px;overflow:hidden}.rm-bar i,.rm-session-bar i{display:block;height:100%;background:#7159bd;border-radius:30px}.rm-hero-progress .rm-bar{background:#ffffff30}.rm-hero-progress .rm-bar i{background:#6ee7d1}
+.rm-heading{font-size:18px;font-weight:800;color:var(--rm-ink);margin-top:5px}.rm-action-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.rm-action,.rm-topic,.rm-wide-action,.rm-stat-grid>div{background:white;border:1px solid var(--rm-line);border-radius:18px;padding:19px;box-shadow:0 3px 12px #362b6810;min-width:0}.rm-action{display:grid;gap:7px;text-align:left;transition:transform .15s,border .15s}.rm-action:hover,.rm-wide-action:hover{transform:translateY(-2px);border-color:#b9a9e3}.rm-tile-icon{display:grid;place-items:center;width:44px;height:44px;flex:none;color:var(--tile,#4f4398);background:#f0ebfb;border-radius:13px}.rm-tile-icon svg{width:23px;height:23px}.rm-action strong,.rm-wide-action strong{font-size:18px;color:var(--rm-ink);font-weight:750}.rm-action-desc,.rm-wide-action p,.rm-intro p{font-size:14px;color:var(--rm-muted);line-height:1.5}.rm-action-bottom{display:flex;align-items:center;justify-content:space-between;color:var(--tile);font-size:12px;font-weight:750;border-top:1px solid #f0edf8;margin-top:8px;padding-top:10px}.rm-action-bottom>span:last-child,.rm-wide-action>span:last-child{font-size:21px;color:var(--rm-purple)}.rm-wide-action{display:flex;align-items:center;gap:15px;text-align:left;width:100%}.rm-wide-action>div{flex:1;min-width:0}.rm-wide-action p{margin-top:3px}
+.rm-back{align-self:flex-start;color:var(--rm-purple);font-weight:700;font-size:14px}.rm-intro h2{color:var(--rm-ink)}.rm-intro p{margin-top:6px}.rm-topic-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.rm-topic{display:grid;gap:13px}.rm-topic-head{display:flex;align-items:center;gap:12px}.rm-topic h3{font-size:16px;font-weight:800;color:var(--rm-ink);line-height:1.25}.rm-topic p{font-size:12px;color:var(--rm-muted);margin-top:4px;line-height:1.4}.rm-topic-status{display:flex;justify-content:space-between;color:var(--rm-muted);font-size:12px}.rm-topic-status strong{color:var(--rm-purple)}.rm-topic-actions{display:flex;gap:8px}.rm-primary,.rm-secondary{border-radius:11px;font-weight:700;font-size:13px;padding:10px 13px}.rm-primary{background:var(--rm-purple);color:white}.rm-secondary{background:#f0ebfb;color:var(--rm-purple);border:1px solid #e3daf5}.rm-topic-actions button{flex:1}.rm-primary:disabled,.rm-page-buttons button:disabled{opacity:.42;cursor:not-allowed}.rm-stat-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.rm-stat-grid>div{display:grid;gap:8px}.rm-stat-grid span,.rm-stat-grid small{font-size:12px;color:var(--rm-muted)}.rm-stat-grid strong{font-size:27px;color:var(--rm-ink)}
+.rm-session{background:#fff;border:1px solid var(--rm-line);border-radius:14px;padding:12px 14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap;font-size:13px;color:var(--rm-purple)}.rm-session>div:first-child{flex:1;min-width:130px;display:grid;gap:6px}.rm-session label{display:flex;align-items:center;gap:6px;font-size:12px;font-weight:600}.rm-session select{border:1px solid #dcd4ed;border-radius:8px;padding:7px;background:white;color:var(--rm-ink)}.rm-page-buttons{display:flex;gap:7px}.rm-page-buttons button{padding:10px 12px;border-radius:9px;background:#eee9f9;font-weight:700}.rm-page-buttons button:last-child{background:var(--rm-purple);color:white}
+.rm-demo{font-size:12px;color:#57488a;background:#ede7fa;padding:9px 13px;border-radius:9px;font-weight:600}.rm-preview #sync-section{display:none}body:not(.auth-pending)>footer{margin:0!important;padding:16px 24px!important;background:#f7f5fc!important}body:not(.auth-pending)>footer button{font-size:12px}
+#app-container [id^="card-"],#app-container [id^="gp-card-"]{max-width:900px;margin-inline:auto;box-shadow:0 5px 18px #3a2a6110}#app-container [id^="card-"] input,#app-container [id^="gp-card-"] input{min-width:0;width:100%}#app-container [id^="card-"]>p,#app-container [id^="gp-card-"]>p{font-size:20px;line-height:1.5}.rm-page button:focus-visible,.rail-btn:focus-visible,.rm-session button:focus-visible{outline:3px solid #ad8ceb;outline-offset:3px}
+@media(min-width:901px) and (max-width:1100px){.app-shell{grid-template-columns:190px minmax(0,1fr)}.left-rail{padding-inline:10px}.shell-main{padding:24px!important}.rm-brand strong{font-size:12px}.rm-hero{padding:24px;gap:14px}}
+@media(max-width:900px){.app-shell{display:block;min-height:calc(100vh - 60px)}.left-rail-wrap{position:fixed;bottom:0;left:0;right:0;background:#4f4398;z-index:45;padding-bottom:env(safe-area-inset-bottom);box-shadow:0 -4px 18px #30245630}.left-rail{position:static;flex-direction:row;min-height:0;padding:7px 4px;gap:1px;justify-content:space-around;align-items:center;border-radius:0}.rm-brand,.rm-sidebar-bottom,.rm-nav-full{display:none}.rm-nav-short{display:block;white-space:nowrap}.rail-btn{flex:1;min-width:0;min-height:47px;padding:5px 1px;gap:3px;font-size:9px;justify-content:center;flex-direction:column;border-radius:10px}.rail-btn svg{width:20px;height:20px}.shell-main{padding:15px 14px 20px!important;gap:15px!important}.shell-main>header{padding-bottom:12px}.shell-main>header h1{font-size:20px}.rm-hero{grid-template-columns:1fr;padding:20px;gap:15px;border-radius:18px}.rm-hero-progress{padding:12px;gap:5px}.rm-hero-progress strong{font-size:25px}.rm-action-grid,.rm-topic-grid{gap:10px}.rm-action,.rm-topic,.rm-wide-action{padding:13px;border-radius:14px}.rm-action strong{font-size:16px}.rm-action-desc,.rm-wide-action p{font-size:12px}.rm-action-bottom{font-size:11px}.rm-topic-grid{grid-template-columns:1fr}.rm-stat-grid{grid-template-columns:1fr}.rm-page{gap:13px}.rm-session{gap:9px}.rm-page-buttons{width:100%}.rm-page-buttons button{flex:1}.rm-page-buttons button:last-child{flex:1.2}body:not(.auth-pending)>footer{padding-bottom:95px!important}.rm-demo{font-size:11px}#backup-modal>div,#custom-modal>div{max-height:90vh;overflow:auto}}
+@media(max-width:360px){.rm-action-grid{grid-template-columns:1fr}.rail-btn{font-size:8px}}
+</style>
+
+<style id="rm-responsive-production">
+/* Phones and iPad portrait: the entire width is available to the lesson. */
+.shell-main,.rm-page,#app-container{min-width:0}
+.shell-main{padding: max(24px,env(safe-area-inset-top)) max(36px,env(safe-area-inset-right)) 28px max(36px,env(safe-area-inset-left)) !important}
+#app-container input,#app-container textarea,#app-container select{min-width:0;max-width:100%;font-size:16px}
+#app-container pre,#app-container code{overflow-wrap:anywhere}
+#app-container [id^="card-"] input,#app-container [id^="gp-card-"] input{font-size:16px!important;min-height:48px}
+#app-container [id^="card-"] input:focus,#app-container [id^="gp-card-"] input:focus{scroll-margin-bottom:100px}
+.rm-session{scroll-margin-top:12px}
+.rm-session select{min-height:44px}
+.rm-page-buttons button,.rm-primary,.rm-secondary,.rm-cta{min-height:44px}
+.pv-userchip{max-width:100%;min-width:0}
+.pv-userchip-btn{min-height:40px}
+@media(min-width:901px) and (max-width:1100px){.shell-main{padding:24px!important}}
+@media(max-width:900px){
+ .shell-main{padding:max(15px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) 26px max(14px,env(safe-area-inset-left))!important}
+ .left-rail{padding-left:max(4px,env(safe-area-inset-left));padding-right:max(4px,env(safe-area-inset-right))}
+ .rail-btn{font-size:10px;min-height:52px}
+ .rm-action{min-height:145px}
+ .rm-topic-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ body{scroll-padding-bottom:calc(80px + env(safe-area-inset-bottom))}
+ #app-container [id^="card-"]>div.flex.flex-col,#app-container [id^="gp-card-"]>div.flex.flex-col{flex-direction:column}
+ #app-container [id^="card-"]>div.flex.flex-col>div,#app-container [id^="gp-card-"]>div.flex.flex-col>div{width:100%;display:flex}
+ #app-container [id^="card-"]>div.flex.flex-col>div button,#app-container [id^="gp-card-"]>div.flex.flex-col>div button{flex:1;min-height:48px}
+ #app-container [id^="card-"]>p,#app-container [id^="gp-card-"]>p{font-size:19px}
+ .rm-session>div:first-child{min-width:145px}
+ .shell-main>header>div{min-width:0;max-width:100%}
+ .pv-userchip-name{max-width:132px}
+}
+@media(max-width:540px){
+ .rm-topic-grid{grid-template-columns:1fr}
+ .rm-action{padding:14px;min-height:160px}
+ .rm-action strong{font-size:16px}
+ .rm-action-desc{font-size:13px}
+ .rm-action-bottom{font-size:11px;gap:6px;line-height:1.45}
+ .rm-hero h2{font-size:27px}
+ .rm-hero p:not(.rm-kicker){font-size:14px}
+ .shell-main>header h1{font-size:21px}
+ .shell-main>header .pv-userchip{font-size:12px}
+ .rail-btn{font-size:10px;min-height:50px}
+ .pv-t-wrap{padding:12px!important}
+ .pv-t-actions{width:100%;display:flex;flex-wrap:wrap}
+ .pv-t-actions button{min-height:44px}
+ .pv-tablewrap{overflow-x:auto}
+}
+@media(max-width:360px){.rail-btn{font-size:9px}.rm-action-grid{grid-template-columns:1fr}.rm-action{min-height:0}}
+@media(pointer:coarse){.shell-main button,.pv-btn,.rm-demo-toggle{min-height:44px}.pv-userchip-btn{min-height:44px}}
+@media(prefers-reduced-motion:reduce){.fade-in{animation:none}.rm-action,.rail-btn{transition:none}}
+</style>
 </head>
 <body class="auth-pending min-h-screen antialiased selection:bg-indigo-100 selection:text-indigo-900">
 
@@ -312,28 +383,18 @@
         </svg>
       </div>
 
-      <!-- 1. RAIL LATERAL IZQUIERDO FLOTANTE -->
-      <aside class="left-rail-wrap">
-        <nav class="left-rail" aria-label="Navegación principal">
-        <button type="button" class="rail-btn" data-nav="home" title="Inicio · Panel principal" aria-label="Inicio · Panel principal" onclick="app.goHome()"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V20a1 1 0 01-1 1h-5.5v-6.5h-5V21H4a1 1 0 01-1-1v-9.5z"/></svg></button>
-        <button type="button" class="rail-btn" data-nav="rw" title="Reading & Writing · Selectividad" aria-label="Reading & Writing · Selectividad" onclick="app.rwOpenLibrary()"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A2.5 2.5 0 016.5 3H20v16H6.5A2.5 2.5 0 004 21.5v-16z"/><path d="M4 18.5A2.5 2.5 0 016.5 16H20"/><path d="M9 7.5h7M9 11h5"/></svg></button>
-        <button type="button" class="rail-btn" data-nav="global" title="Práctica Global PAU" aria-label="Práctica Global PAU" onclick="app.openGlobalPractice()"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10"/><circle cx="19" cy="18" r="2"/></svg></button>
-        <button type="button" class="rail-btn" data-nav="sim" title="Test Rápido Aleatorio (10 preguntas)" aria-label="Test Rápido Aleatorio (10 preguntas)" onclick="app.startRandomExam()"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg></button>
-        <button type="button" class="rail-btn" data-nav="backup" title="Copia de seguridad y guardado" aria-label="Copia de seguridad y guardado" onclick="app.openBackupModal()"><svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V4m0 12l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2"/></svg></button>
-        </nav>
-      </aside>
-
+<aside class="left-rail-wrap"><nav class="left-rail" aria-label="Navegación principal"><div class="rm-brand"><div class="rm-mark">RM</div><div><strong>Rephrasing Master</strong><small>Inglés · PAU</small></div></div><button type="button" class="rail-btn" data-nav="home" onclick='app.goHome()' aria-label="Inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3z"/></svg><span class="rm-nav-full">Inicio</span><span class="rm-nav-short">Inicio</span></button><button type="button" class="rail-btn" data-nav="grammar" onclick='app.openStudyHub("grammar")' aria-label="Gramática"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0 0 4h14M8 7h8M8 11h6"/></svg><span class="rm-nav-full">Gramática</span><span class="rm-nav-short">Gramática</span></button><button type="button" class="rail-btn" data-nav="global" onclick='app.openMixed("all")' aria-label="Práctica mixta"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 4-3 5-6m3-4c1-1 2-2 4-2h3m-4-4 4 4-4 4"/></svg><span class="rm-nav-full">Práctica mixta</span><span class="rm-nav-short">Mixta</span></button><button type="button" class="rail-btn" data-nav="sim" onclick='app.startRandomExam()' aria-label="Test rápido"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 11l2 2 4-4M9 17h6"/></svg><span class="rm-nav-full">Test rápido</span><span class="rm-nav-short">Test</span></button><button type="button" class="rail-btn" data-nav="rw" onclick='app.rwOpenLibrary()' aria-label="Reading & Writing"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h7a2 2 0 0 1 2 2v13a3 3 0 0 0-3-3H3zM21 5h-7a2 2 0 0 0-2 2m4 10h5V5M15 10h3M15 13h3"/></svg><span class="rm-nav-full">Reading & Writing</span><span class="rm-nav-short">R & W</span></button><button type="button" class="rail-btn" data-nav="progress" onclick='app.openStudyHub("progress")' aria-label="Mi progreso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h16M6 17v-6m6 6V5m6 12V8"/></svg><span class="rm-nav-full">Mi progreso</span><span class="rm-nav-short">Progreso</span></button><div class="rm-sidebar-bottom"><button type="button" onclick="app.openBackupModal()">⚙ &nbsp; Guardado y ajustes</button></div></nav></aside>
       <!-- 2. COLUMNA CENTRAL -->
       <main class="shell-main relative z-10 p-5 sm:p-7 flex flex-col gap-6 min-w-0">
         <header class="flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h1 class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#181533]">¡Hola, Estudiante PAU!</h1>
-            <p class="text-xs text-[#6b6787] font-medium">Rephrasing Master · Inglés 2º de Bachillerato (EBAU / PAU)</p>
+            <h1 id="rm-view-title" class="text-xl sm:text-2xl font-extrabold tracking-tight text-[#181533]">Inicio</h1>
+            <p class="text-xs text-[#6b6787] font-medium">Rephrasing Master · 2.º de Bachillerato</p>
           </div>
           <div class="flex items-center gap-2.5 flex-wrap">
             <div class="bg-[#f3f1ff] border border-[#e3defa] px-3.5 py-2 rounded-2xl text-xs font-bold text-[#32286b] flex items-center gap-2">
               <span class="w-2 h-2 rounded-full bg-[#2dd4bf]"></span>
-              <span id="header-progress-text">0 / 978 dominados</span>
+              <span id="header-progress-text">0 / 1138 dominados</span>
             </div>
             <button type="button" onclick="app.openBackupModal()" title="Gestionar copia de seguridad (.json)" class="bg-[#4f4398] hover:bg-[#3f3482] text-white px-3.5 py-2 rounded-2xl text-xs font-bold shadow-sm transition flex items-center gap-2">
               <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
@@ -417,7 +478,7 @@
                 </div>
                 <div class="flex items-center justify-between text-xs">
                     <span class="font-semibold text-slate-600">Ejercicios dominados:</span>
-                    <span id="backup-summary-count" class="font-bold text-slate-900">0 / 978</span>
+                    <span id="backup-summary-count" class="font-bold text-slate-900">0 / 1138</span>
                 </div>
             </div>
 
@@ -30571,9 +30632,12 @@
                 this.rwTab = ui.rwTab || 'reading';
 
                 // Orden de Práctica Global
-                this.globalOrder = GLOBAL_PAU_MIXED.map((_, idx) => idx);
-                this.globalPage = 0;
-                this.globalPageSize = 20;
+                this.globalOrder = Array.isArray(ui.globalOrder) && ui.globalOrder.length===GLOBAL_PAU_MIXED.length && new Set(ui.globalOrder).size===GLOBAL_PAU_MIXED.length && ui.globalOrder.every(i=>Number.isInteger(i)&&i>=0&&i<GLOBAL_PAU_MIXED.length) ? [...ui.globalOrder] : GLOBAL_PAU_MIXED.map((_, idx) => idx);
+                this.globalPage = Number(ui.globalPage)||0;
+                this.globalPageSize = [1,5,10,20].includes(ui.globalPageSize)?ui.globalPageSize:1;
+                this.sectionPage = Number(ui.sectionPage)||0;
+                this.sectionSize = [1,5,10,20].includes(ui.sectionSize)?ui.sectionSize:1;
+                this.lastPractice = ui.lastPractice || null;
 
                 // Estado temporal para Simulacro Rápido (10)
                 this.examQuestions = [];
@@ -30642,10 +30706,13 @@
             }
 
             persistNow(skipSync) {
+                if(this.currentView==='section' && this.activeTab==='practice') this.lastPractice={kind:'section',id:this.activeSectionId,page:this.sectionPage,size:this.sectionSize,filter:this.filterMode};
+                if(this.currentView==='global_practice') this.lastPractice={kind:'global',page:this.globalPage,size:this.globalPageSize,filter:this.globalFilter,mode:this.globalMode};
                 this.progress.uiState = {
                     currentView: this.currentView === 'exam' ? 'dashboard' : this.currentView,
                     activeSectionId: this.activeSectionId,
                     activeTab: this.activeTab,
+                    sectionPage: this.sectionPage, sectionSize: this.sectionSize, globalPage: this.globalPage, globalPageSize: this.globalPageSize, lastPractice:this.lastPractice, globalOrder:this.globalOrder,
                     filterMode: this.filterMode,
                     globalFilter: this.globalFilter,
                     globalMode: this.globalMode,
@@ -30936,6 +31003,7 @@
                 this.activeSectionId = sectionId;
                 this.activeTab = tab;
                 this.filterMode = 'all';
+                this.sectionPage=0;
                 this.persistNow();
                 this.render();
                 window.scrollTo({ top: 0, behavior: 'smooth' });
@@ -30949,6 +31017,7 @@
 
             setFilter(mode) {
                 this.filterMode = mode;
+                this.sectionPage=0;
                 this.persistNow();
                 this.render();
             }
@@ -30969,11 +31038,14 @@
                 }
                 this.globalOrder = arr;
                 this.globalPage = 0;
+                this.persistNow();
                 this.render();
             }
 
             setGlobalPage(n) {
+                if(n>this.globalPage && this.globalPageSize===1 && ['pending','failed'].includes(this.globalFilter)){const e=this.rmVisibleGlobalId;if(e && (this.globalFilter==='pending'?this.progress.globalCompleted[e]:!this.progress.globalFailed[e])) n=this.globalPage;}
                 this.globalPage = n;
+                this.persistNow();
                 this.render();
                 const c = document.getElementById('app-container');
                 if (c) c.scrollIntoView({ block: 'start' });
@@ -32432,10 +32504,11 @@
                 this.updateSaveIndicator();
                 document.body.dataset.view = this.currentView;
                 this.updateNav();
-                this.renderRightPanel();
                 const container = document.getElementById('app-container');
                 if (this.currentView === 'dashboard') {
                     container.innerHTML = this.renderDashboard();
+                } else if (['grammar','errors','progress'].includes(this.currentView)) {
+                    container.innerHTML = this.renderStudyHub();
                 } else if (this.currentView === 'section') {
                     container.innerHTML = this.renderSection();
                 } else if (this.currentView === 'global_practice') {
@@ -32454,7 +32527,9 @@
             // DISEÑO DE 3 PANELES: navegación, panel derecho y panel de inicio
             // =====================================================================
             updateNav() {
-                const map = { dashboard: 'home', section: 'home', global_practice: 'global', exam: 'sim', rw_library: 'rw', rw_exam: 'rw' };
+                const map = { dashboard: 'home', grammar: 'grammar', section: 'grammar', global_practice: 'global', exam: 'sim', rw_library: 'rw', rw_exam: 'rw', progress:'progress', errors:'grammar' };
+                const labels = {dashboard:'Inicio',grammar:'Por gramática',section:'Por gramática',global_practice:'Práctica mixta',exam:'Test rápido',rw_library:'Reading & Writing',rw_exam:'Reading & Writing',progress:'Mi progreso',errors:'Mis errores'};
+                document.getElementById('rm-view-title').textContent = labels[this.currentView] || 'Inicio';
                 const active = map[this.currentView] || 'home';
                 document.querySelectorAll('[data-nav]').forEach(b => {
                     if (b.dataset.nav === active) b.setAttribute('aria-current', 'page');
@@ -32604,135 +32679,82 @@
                 }
             }
 
-            renderDashboard() {
-                const d = this.getDashData();
-                const g = d.global;
-                const mixed = this.getGlobalMixedStats();
-                const rw = d.rw, r = rw.reading, w = rw.writing;
-                const pendingOnly = !!this.dashPendingOnly;
-                const visible = pendingOnly ? d.blocks.filter(b => b.st.completedCount < b.st.total) : d.blocks;
-                const mean = r.mean === null ? '—' : String(r.mean).replace('.', ',');
-                const mastery = (g.completed / (g.total || 1) * 10).toFixed(1);
 
-                const rows = visible.length === 0
-                    ? `<div class="bg-white rounded-2xl p-6 text-center text-xs font-semibold text-emerald-700 border border-emerald-200">Has completado todos los bloques gramaticales al 100%.</div>`
-                    : visible.map(b => `
-                        <button type="button" onclick="app.openSection('${b.sec.id}','theory')" class="tx-row" aria-label="Abrir bloque ${b.sec.number}: ${b.sec.title}">
-                          <div class="flex items-center gap-3 min-w-0">
-                            <div class="w-10 h-10 rounded-2xl flex items-center justify-center shrink-0" style="background:${b.meta.bg}; color:${b.meta.color};">${b.meta.icon}</div>
-                            <div class="min-w-0">
-                              <div class="text-sm font-bold text-[#181533] truncate">${b.sec.number}. ${b.sec.title}</div>
-                              <div class="text-[11px] text-[#6b6787] truncate">${b.sec.subtitle}</div>
-                            </div>
-                          </div>
-                          <div class="flex items-center gap-3 shrink-0">
-                            <div class="text-right hidden sm:block">
-                              <div class="text-xs font-extrabold text-[#181533]">${b.st.completedCount} / ${b.st.total}</div>
-                              <div class="text-[10px] font-semibold ${b.st.completedCount === b.st.total ? 'text-emerald-600' : 'text-[#6b6787]'}">${b.st.percentage}%</div>
-                            </div>
-                            <span class="pill-switch"><span>Abrir</span><span class="pill-switch-knob">→</span></span>
-                          </div>
-                        </button>`).join('');
-
-                const metric = (label, big, unit, arrowCls, chart) => `
-                    <div class="metric-card">
-                      <div class="flex items-start justify-between">
-                        <div>
-                          <div class="text-[11px] font-semibold text-[#6b6787]">${label}</div>
-                          <div class="text-xl font-extrabold text-[#181533]">${big}<span class="text-xs font-semibold text-[#8c87a8]">${unit}</span></div>
-                        </div>
-                        <span class="${arrowCls} text-xs font-bold" aria-hidden="true">↗</span>
-                      </div>
-                      ${chart}
-                    </div>`;
-                const approvedPct = r.total ? (r.aprobado / r.total) * 100 : 0;
-
-                return `
-                  <div class="space-y-6 fade-in">
-                    <div class="grid grid-cols-1 xl:grid-cols-12 gap-5 items-start">
-                      <div class="xl:col-span-4 space-y-3.5">
-                        <button type="button" onclick="app.openGlobalPractice()" class="dark-promo-card card-gradient-1">
-                          <svg class="absolute -right-6 -top-6 w-36 h-36 opacity-30 pointer-events-none" viewBox="0 0 120 120" fill="none" style="max-width:none"><path d="M10 60 C 30 10, 90 10, 110 60 C 90 110, 30 110, 10 60 Z" fill="#38bdf8"/></svg>
-                          <div class="relative z-10">
-                            <div class="flex items-center justify-between mb-3">
-                              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/15 text-teal-200">MODELO EXAMEN PAU</span>
-                              <span class="text-xs font-extrabold text-teal-300">${mixed.percentage}%</span>
-                            </div>
-                            <div class="text-base font-extrabold tracking-tight mb-0.5">Práctica Global PAU</div>
-                            <div class="text-xs text-indigo-200 mb-3.5">${mixed.total} Frases Mezcladas · Sin tema previo</div>
-                            <div class="w-full h-1.5 bg-white/15 rounded-full overflow-hidden mb-2"><div class="h-full bg-[#2dd4bf] rounded-full transition-all" style="width:${mixed.percentage}%"></div></div>
-                            <div class="flex items-center justify-between text-[11px] text-indigo-100 font-semibold"><span>${mixed.completedCount} / ${mixed.total} acertadas</span><span>Entrar →</span></div>
-                          </div>
-                        </button>
-
-                        <button type="button" onclick="app.startRandomExam()" class="dark-promo-card card-gradient-2">
-                          <svg class="absolute -right-8 -bottom-8 w-36 h-36 opacity-25 pointer-events-none" viewBox="0 0 120 120" fill="none" style="max-width:none"><circle cx="60" cy="60" r="50" fill="#a78bfa"/></svg>
-                          <div class="relative z-10">
-                            <div class="flex items-center justify-between mb-2.5">
-                              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/15 text-amber-200">SIMULACRO EXPRESS</span>
-                              <svg class="w-4 h-4 text-amber-300" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
-                            </div>
-                            <div class="text-base font-extrabold tracking-tight mb-0.5">Test Rápido Aleatorio</div>
-                            <div class="text-xs text-indigo-200 mb-3">10 preguntas al azar con nota sobre 10</div>
-                            <div class="flex items-center justify-between text-[11px] text-indigo-100 font-semibold"><span>8 bloques mezclados</span><span>Empezar →</span></div>
-                          </div>
-                        </button>
-
-                        <button type="button" onclick="app.rwOpenLibrary()" class="dark-promo-card card-gradient-3">
-                          <svg class="absolute -right-6 -top-8 w-32 h-32 opacity-25 pointer-events-none" viewBox="0 0 120 120" fill="none" style="max-width:none"><circle cx="60" cy="60" r="50" fill="#2dd4bf"/></svg>
-                          <div class="relative z-10">
-                            <div class="flex items-center justify-between mb-2.5">
-                              <span class="px-2.5 py-0.5 rounded-full text-[10px] font-bold bg-white/15 text-teal-200">EXÁMENES OFICIALES</span>
-                              <span class="text-xs font-extrabold text-teal-300">${r.aprobado}/${r.total}</span>
-                            </div>
-                            <div class="text-base font-extrabold tracking-tight mb-0.5">Reading &amp; Writing</div>
-                            <div class="text-xs text-indigo-200 mb-3">Selectividad Andalucía · ${RW_LIBRARY.length} exámenes</div>
-                            <div class="flex items-center justify-between text-[11px] text-indigo-100 font-semibold"><span>${r.aprobado} aprobados · ${w.valorado} valorados</span><span>Abrir →</span></div>
-                          </div>
-                        </button>
-
-                        <button type="button" onclick="app.openBackupModal()" class="w-full py-4 px-4 rounded-2xl border-2 border-dashed border-[#cfc7f5] hover:border-[#4f4398] bg-[#f5f3ff]/70 hover:bg-white text-[#4f4398] font-bold text-xs transition flex items-center justify-center gap-2">
-                          <span class="text-base leading-none">+</span><span>Copia de Seguridad (.json)</span>
-                        </button>
-                      </div>
-
-                      <div class="xl:col-span-8 min-w-0">
-                        <div class="flex flex-wrap items-center justify-between gap-2 mb-3">
-                          <div>
-                            <h2 class="text-base sm:text-lg font-extrabold text-[#181533]">Bloques Gramaticales PAU</h2>
-                            <p class="text-xs text-[#6b6787]">Guía paso a paso + 60 ejercicios por tema</p>
-                          </div>
-                          <button type="button" onclick="app.toggleDashPending()" class="px-3 py-1.5 rounded-xl text-xs font-bold border transition ${pendingOnly ? 'bg-[#4f4398] text-white border-[#4f4398]' : 'bg-white text-[#4f4398] border-[#e2dcf9] hover:bg-[#f3f1ff]'}">${pendingOnly ? 'Mostrando pendientes' : 'Ver solo pendientes'}</button>
-                        </div>
-                        <div class="flex flex-wrap items-center gap-4 sm:gap-6 mb-4 bg-white/75 px-4 py-3 rounded-2xl border border-[#eae6ff]">
-                          <div>
-                            <div class="text-[11px] font-semibold text-[#6b6787]">Total dominadas</div>
-                            <div class="text-xl font-extrabold text-[#181533]">${g.completed} <span class="text-xs font-bold text-[#8c87a8]">/ ${g.total}</span></div>
-                          </div>
-                          <div class="h-7 w-px bg-[#e4dff9] hidden sm:block"></div>
-                          <div class="flex items-center gap-1.5 text-xs font-bold text-emerald-600"><span>↑ ${d.blocksDone}</span><span class="text-[#6b6787] font-medium">en Bloques</span></div>
-                          <div class="flex items-center gap-1.5 text-xs font-bold text-rose-500"><span>↓ ${g.total - g.completed}</span><span class="text-[#6b6787] font-medium">Pendientes</span></div>
-                          <div class="ml-auto text-xs font-extrabold text-[#4f4398] bg-[#f3f1ff] px-2.5 py-1 rounded-xl">Dominio: ${mastery}/10</div>
-                        </div>
-                        <div class="space-y-2.5 max-h-[340px] overflow-y-auto pr-1">${rows}</div>
-                      </div>
-                    </div>
-
-                    <div>
-                      <div class="flex items-center justify-between mb-3">
-                        <h3 class="text-sm sm:text-base font-extrabold text-[#181533]">Resumen Rápido de tu Progreso</h3>
-                        <button type="button" onclick="app.rwOpenLibrary()" class="text-xs font-bold text-[#4f4398] hover:underline">Ver todo →</button>
-                      </div>
-                      <div class="grid grid-cols-2 lg:grid-cols-4 gap-3.5">
-                        ${metric('Rephrasing', g.completed, '/' + g.total, 'text-emerald-500', `<div class="chart">${this.viArea(d.blocks.map(b => b.st.percentage), 100, 'mGrad1')}</div>`)}
-                        ${metric('Reading', mean, '/10 media', 'text-teal-500', `<div class="chart">${this.viLine(d.scores, 10)}</div>`)}
-                        ${metric('Writing', w.valorado, '/' + w.total + ' valoradas', 'text-indigo-500', `<div class="chart">${this.viBars(d.grades, 10)}</div>`)}
-                        ${metric('Reading aprobado', r.aprobado, '/' + r.total, 'text-emerald-500', `<div class="flex items-center justify-center mt-1">${this.viDonut(approvedPct, 'donutGrad')}</div>`)}
-                      </div>
-                    </div>
-                  </div>`;
+            openStudyHub(view) {
+                this.currentView = view;
+                this.persistNow();
+                this.render();
+                window.scrollTo({top:0});
             }
-
+            openFailedSection(id) {
+                this.openSection(id,'practice');
+                this.setFilter('failed');
+            }
+            openMixed(filter='all') {
+                this.globalFilter=filter;
+                this.globalPage=0;
+                this.openGlobalPractice();
+            }
+            resumePractice() {
+                const last=this.lastPractice;
+                if(last && last.kind==='section' && CURRICULUM_DATA.some(s=>s.id===last.id)){
+                    this.currentView='section';this.activeSectionId=last.id;this.activeTab='practice';this.sectionSize=last.size||1;this.sectionPage=last.page||0;this.filterMode=last.filter||'all';this.persistNow();this.render();window.scrollTo({top:0});return;
+                }
+                if(last && last.kind==='global'){
+                    this.globalPageSize=last.size||1;this.globalPage=last.page||0;this.globalFilter=last.filter||'all';this.globalMode=last.mode||'study';this.openGlobalPractice();return;
+                }
+                const b=CURRICULUM_DATA.find(s=>s.exercises.some(e=>this.progress.userInputs[e.id]&&!this.progress.completed[e.id])) || CURRICULUM_DATA.find(s=>s.exercises.some(e=>!this.progress.completed[e.id]));
+                const draft=GLOBAL_PAU_MIXED.find(e=>this.progress.globalInputs[e.id]&&!this.progress.globalCompleted[e.id]);
+                if (draft && !CURRICULUM_DATA.some(s=>s.exercises.some(e=>this.progress.userInputs[e.id]&&!this.progress.completed[e.id]))) {
+                    this.globalFilter='all'; this.globalPageSize=1; this.globalPage=this.globalOrder.findIndex(i=>GLOBAL_PAU_MIXED[i].id===draft.id); this.openGlobalPractice(); return;
+                }
+                if (!b) {this.openMixed('pending');return;}
+                this.openSection(b.id,'practice');
+                this.sectionSize=1;
+                this.sectionPage=Math.max(0,b.exercises.findIndex(e=>this.progress.userInputs[e.id]&&!this.progress.completed[e.id]));
+                if(!b.exercises.some(e=>this.progress.userInputs[e.id]&&!this.progress.completed[e.id])) this.sectionPage=Math.max(0,b.exercises.findIndex(e=>!this.progress.completed[e.id]));
+                this.persistNow(); this.render();
+            }
+            rmIcon(k) {
+                const paths={"home": "<path d=\"M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3z\"/>", "grammar": "<path d=\"M4 19V5a2 2 0 0 1 2-2h14v16H6a2 2 0 0 0 0 4h14M8 7h8M8 11h6\"/>", "global": "<path d=\"M3 6h3c5 0 7 12 12 12h3m-4-4 4 4-4 4M3 18h3c2 0 4-3 5-6m3-4c1-1 2-2 4-2h3m-4-4 4 4-4 4\"/>", "sim": "<rect x=\"5\" y=\"4\" width=\"14\" height=\"17\" rx=\"2\"/><path d=\"M9 4V2h6v2M9 11l2 2 4-4M9 17h6\"/>", "rw": "<path d=\"M3 5h7a2 2 0 0 1 2 2v13a3 3 0 0 0-3-3H3zM21 5h-7a2 2 0 0 0-2 2m4 10h5V5M15 10h3M15 13h3\"/>", "progress": "<path d=\"M4 20h16M6 17v-6m6 6V5m6 12V8\"/>", "errors": "<path d=\"M3 12a9 9 0 1 1 3 7M3 12V5m0 7h7\"/><path d=\"M12 8v5m0 3h.01\"/>"};
+                return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+paths[k]+'</svg>';
+            }
+            rmCard(k,title,desc,detail,action,color) {
+                return `<button class="rm-action" onclick="${action}" style="--tile:${color}"><span class="rm-tile-icon">${this.rmIcon(k)}</span><strong>${title}</strong><span class="rm-action-desc">${desc}</span><span class="rm-action-bottom"><span>${detail}</span><span aria-hidden="true">→</span></span></button>`;
+            }
+            renderDashboard() {
+                const g=this.getGlobalStats(), m=this.getGlobalMixedStats();
+                const blocks=CURRICULUM_DATA.map(s=>({sec:s,st:this.getSectionStats(s)}));
+                const errors=blocks.reduce((a,b)=>a+b.st.failedCount,0)+m.failedCount;
+                return `<div class="rm-page fade-in">
+                  <section class="rm-hero"><div><p class="rm-kicker">TU PREPARACIÓN PAU</p><h2>¿Qué practicamos hoy?</h2><p>Elige una actividad o continúa con tus ejercicios.</p><button class="rm-cta" onclick="app.resumePractice()">${g.completed||this.lastPractice?'Continuar practicando':'Empezar a practicar'} <span>→</span></button></div><div class="rm-hero-progress"><span>Tu progreso en rephrasing</span><strong>${g.completed}<small> / ${g.total}</small></strong><div class="rm-bar"><i style="width:${g.percentage}%"></i></div><span>${g.percentage}% dominado</span></div></section>
+                  <h2 class="rm-heading">Rephrasing</h2>
+                  <div class="rm-action-grid">
+                  ${this.rmCard('grammar','Por gramática','Aprende la estructura y practica por temas.',CURRICULUM_DATA.length+' temas · teoría y ejercicios',"app.openStudyHub('grammar')",'#4f4398')}
+                  ${this.rmCard('global','Práctica mixta','Frases de todos los temas, sin etiqueta previa.',m.total+' oraciones',"app.openMixed('all')",'#0f837c')}
+                  ${this.rmCard('sim','Test rápido','Pon a prueba lo que sabes con una nota final.','10 preguntas',"app.startRandomExam()",'#99701b')}
+                  ${this.rmCard('errors','Mis errores','Vuelve a intentar las frases que has fallado.',errors+' por repasar',"app.openStudyHub('errors')",'#b34f79')}
+                  </div>
+                  <h2 class="rm-heading">Reading & Writing</h2>
+                  <button class="rm-wide-action" onclick="app.rwOpenLibrary()"><span class="rm-tile-icon">${this.rmIcon('rw')}</span><div><strong>Exámenes de Selectividad</strong><p>${RW_LIBRARY.length} modelos · Reading, práctica y Writing</p></div><span>→</span></button>
+                </div>`;
+            }
+            renderStudyHub() {
+                const d=this.getDashData(),m=this.getGlobalMixedStats(),g=d.global;
+                const errors=this.currentView==='errors',progress=this.currentView==='progress';
+                const bar=n=>`<div class="rm-bar"><i style="width:${n}%"></i></div>`;
+                const rows=d.blocks.map(b=>`<article class="rm-topic"><div class="rm-topic-head"><span class="rm-tile-icon" style="color:${b.meta.color};background:${b.meta.bg}">${b.meta.icon}</span><div><h3>${b.sec.title}</h3><p>${b.sec.subtitle}</p></div></div><div class="rm-topic-status"><span>${errors?b.st.failedCount+' por repasar':b.st.completedCount+' / '+b.st.total+' dominadas'}</span><strong>${b.st.percentage}%</strong></div>${bar(b.st.percentage)}<div class="rm-topic-actions">${errors?`<button class="rm-primary" ${b.st.failedCount?'':'disabled'} onclick="app.openFailedSection('${b.sec.id}')">Repasar errores</button>`:`<button class="rm-secondary" onclick="app.openSection('${b.sec.id}','theory')">Ver teoría</button><button class="rm-primary" onclick="app.openSection('${b.sec.id}','practice')">Practicar →</button>`}</div></article>`).join('');
+                return `<div class="rm-page fade-in"><button class="rm-back" onclick="app.goHome()">← Inicio</button><div class="rm-intro"><h2>${errors?'Repasa tus errores':progress?'Tu evolución':'Elige un tema'}</h2><p>${errors?'Selecciona un bloque o repasa las frases mixtas falladas.':progress?'Consulta tus resultados por destreza y bloque.':'Puedes consultar la teoría o empezar directamente con los ejercicios.'}</p></div>
+                ${progress?`<div class="rm-stat-grid"><div><span>Rephrasing dominado</span><strong>${g.completed}/${g.total}</strong>${bar(g.percentage)}</div><div><span>Reading aprobado</span><strong>${d.rw.reading.aprobado}/${d.rw.reading.total}</strong><small>Media: ${d.rw.reading.mean===null?'—':d.rw.reading.mean+'/10'}</small></div><div><span>Writing valorado</span><strong>${d.rw.writing.valorado}/${d.rw.writing.total}</strong></div></div><h2 class="rm-heading">Progreso por tema</h2>`:''}
+                ${errors||progress?`<button class="rm-wide-action" onclick="app.openMixed('${errors?'failed':'all'}')"><span class="rm-tile-icon">${this.rmIcon('global')}</span><div><strong>${errors?'Errores de práctica mixta':'Práctica mixta'}</strong><p>${errors?m.failedCount+' por repasar':m.completedCount+' / '+m.total+' dominadas'}</p></div><span>→</span></button>`:''}
+                <div class="rm-topic-grid">${rows}</div>${progress?`<button class="rm-secondary" onclick="app.openBackupModal()">Gestionar copia de seguridad</button>`:''}</div>`;
+            }
+            setSectionPage(n) { if(n>this.sectionPage && this.sectionSize===1 && ['pending','failed'].includes(this.filterMode)){const e=this.rmVisibleSectionId;if(e && (this.filterMode==='pending'?this.progress.completed[e]:!this.progress.failed[e])) n=this.sectionPage;} this.sectionPage=n; this.persistNow(); this.render(); document.querySelector('.rm-session')?.scrollIntoView({block:'start'}); }
+            setPracticeSize(which,n) { if(which==='section'){this.sectionSize=n;this.sectionPage=0;}else{this.globalPageSize=n;this.globalPage=0;} this.persistNow();this.render(); }
+            rmSession(which,page,pages,total,size) {
+                const change=which==='section'?'setSectionPage':'setGlobalPage';
+                return `<div class="rm-session"><div><strong>${total?'Ejercicio '+(page*size+1)+(size>1?'–'+Math.min(total,(page+1)*size):'')+' de '+total:'Sin ejercicios'}</strong><div class="rm-session-bar"><i style="width:${total?Math.min(100,(page+1)*size/total*100):0}%"></i></div></div><label>Mostrar <select aria-label="Ejercicios por página" onchange="app.setPracticeSize('${which}',Number(this.value))">${[1,5,10,20].map(n=>`<option value="${n}" ${size===n?'selected':''}>${n}</option>`).join('')}</select></label><div class="rm-page-buttons"><button ${page===0?'disabled':''} onclick="app.${change}(${page-1})">← Anterior</button><button ${page>=pages-1?'disabled':''} onclick="app.${change}(${page+1})">Siguiente →</button></div></div>`;
+            }
             renderSection() {
                 const sec = CURRICULUM_DATA.find(s => s.id === this.activeSectionId);
                 if (!sec) return this.renderDashboard();
@@ -32823,6 +32845,12 @@
                     return true;
                 });
 
+                const size=this.sectionSize||1;
+                const pages=Math.max(1,Math.ceil(filteredExercises.length/size));
+                this.sectionPage=Math.max(0,Math.min(this.sectionPage||0,pages-1));
+                const currentExercises=filteredExercises.slice(this.sectionPage*size,(this.sectionPage+1)*size);
+                this.rmVisibleSectionId=currentExercises[0]?.id;
+                const session=this.rmSession('section',this.sectionPage,pages,filteredExercises.length,size);
                 const practiceContent = `
                     <div class="space-y-5 fade-in">
                         <!-- Barra de filtros -->
@@ -32847,16 +32875,17 @@
 
                             <button onclick="app.confirmResetSection('${sec.id}')" class="text-xs font-semibold text-slate-500 hover:text-rose-600 transition flex items-center gap-1 self-end sm:self-auto">
                                 <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
-                                <span>Reiniciar bloque</span>
+                                <span>Reiniciar progreso del bloque</span>
                             </button>
                         </div>
 
+                        ${session}
                         ${filteredExercises.length === 0 ? `
                             <div class="bg-white rounded-2xl border border-slate-200 p-10 text-center">
                                 <p class="text-slate-600 font-medium text-sm mb-3">No hay ejercicios en esta vista de filtro.</p>
                                 <button onclick="app.setFilter('all')" class="px-4 py-2 rounded-xl bg-indigo-600 text-white text-xs font-semibold">Mostrar los ${sec.exercises.length} ejercicios</button>
                             </div>
-                        ` : filteredExercises.map((ex) => {
+                        ` : currentExercises.map((ex) => {
                             const originalIndex = sec.exercises.findIndex(item => item.id === ex.id) + 1;
                             const isDone = !!this.progress.completed[ex.id];
                             const isFailed = !!this.progress.failed[ex.id];
@@ -32957,12 +32986,13 @@
                                 </div>
                             `;
                         }).join('')}
+                        ${currentExercises.length?session:''}
                     </div>
                 `;
 
                 return `
                     <div class="fade-in">
-                        <button onclick="app.goHome()" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-indigo-600 mb-4 transition">
+                        <button onclick="app.openStudyHub('grammar')" class="inline-flex items-center gap-1.5 text-xs sm:text-sm font-semibold text-slate-600 hover:text-indigo-600 mb-4 transition">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m0 0l7-7m-7 7h18"></path></svg>
                             <span>Volver a todos los bloques</span>
                         </button>
@@ -32990,10 +33020,10 @@
 
                             <div class="grid grid-cols-2 gap-2 p-1.5 bg-slate-100 rounded-2xl">
                                 <button onclick="app.switchTab('theory')" class="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 ${this.activeTab === 'theory' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'}">
-                                    <span>Fase 1: Cómo se hace (Teoría y Pasos)</span>
+                                    <span>Consultar teoría</span>
                                 </button>
                                 <button onclick="app.switchTab('practice')" class="py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition flex items-center justify-center gap-2 ${this.activeTab === 'practice' ? 'bg-white text-slate-900 shadow-xs' : 'text-slate-600 hover:text-slate-900'}">
-                                    <span>Fase 2: Práctica (${stats.completedCount}/${stats.total})</span>
+                                    <span>Practicar (${stats.completedCount}/${stats.total})</span>
                                 </button>
                             </div>
                         </div>
@@ -33020,7 +33050,8 @@
                 if (this.globalPage < 0) this.globalPage = 0;
                 const gpStart = this.globalPage * gpSize;
                 const pageExercises = filteredExercises.slice(gpStart, gpStart + gpSize);
-                const gpPagerHtml = this.renderGlobalPager(this.globalPage, gpPages, filteredExercises.length, gpStart + 1, gpStart + pageExercises.length);
+                this.rmVisibleGlobalId=pageExercises[0]?.id;
+                const gpPagerHtml = this.rmSession('global',this.globalPage,gpPages,filteredExercises.length,gpSize);
 
                 return `
                     <div class="fade-in max-w-4xl mx-auto">
@@ -33658,8 +33689,8 @@
             location() {
                 const a = this.app;
                 const loc = { view: a.currentView || null };
-                if (a.activeSectionId) loc.section = a.activeSectionId;
-                if (a.currentView === 'rw' && a.rwActiveExamId) { loc.exam = a.rwActiveExamId; loc.tab = a.rwTab || null; }
+                if (a.currentView === 'section' && a.activeSectionId) loc.section = a.activeSectionId;
+                if (['rw','rw_exam'].includes(a.currentView) && a.rwActiveExamId) { loc.exam = a.rwActiveExamId; loc.tab = a.rwTab || null; }
                 return loc;
             },
 
@@ -34085,7 +34116,7 @@
 
             locText(loc) {
                 if (!loc) return 'Sin datos todavía';
-                const v = { dashboard: 'Inicio', rw: 'Reading & Writing', global: 'Práctica Global PAU', section: 'Bloque de ejercicios', exam: 'Simulacro', backup: 'Copia de seguridad' }[loc.view] || loc.view || '—';
+                const v = { dashboard: 'Inicio', rw: 'Reading & Writing', rw_library: 'Biblioteca Reading & Writing', rw_exam: 'Reading & Writing', global: 'Práctica Global PAU', global_practice: 'Práctica Global PAU', grammar: 'Por gramática', progress: 'Mi progreso', errors: 'Mis errores', section: 'Bloque de ejercicios', exam: 'Simulacro', backup: 'Copia de seguridad' }[loc.view] || loc.view || '—';
                 let t = v;
                 if (loc.exam) t += ' · ' + this.examTitle(loc.exam) + (loc.tab ? ` (${loc.tab === 'writing' ? 'Writing' : 'Reading'})` : '');
                 else if (loc.section) t += ' · ' + loc.section;
@@ -34208,6 +34239,7 @@
                 }
             }
         };
+
 
         let app;
         window.addEventListener('DOMContentLoaded', () => {
